@@ -1,0 +1,15 @@
+diff --git a/enums.h b/enums.h
+index e7eac78..a19571e 100644
+--- a/enums.h
++++ b/enums.h
+@@ -72,7 +72,9 @@ namespace AirpodsTrayApp
+                 // A3064 verified on a real device 2026-05-21; A3063 and A3065 are its published siblings.
+                 {"A3063", AirPodsModel::AirPodsPro3},
+                 {"A3064", AirPodsModel::AirPodsPro3},
+-                {"A3065", AirPodsModel::AirPodsPro3}};
++                {"A3065", AirPodsModel::AirPodsPro3},
++                // Local addition 2026-11-29: newer non-Pro ANC AirPods; verified ANC/Transparency/Adaptive/Off and CA packets on a real device.
++                {"A3439", AirPodsModel::AirPods4ANC}};
+ 
+             return modelNumberMap.value(modelNumber, AirPodsModel::Unknown);
+         }

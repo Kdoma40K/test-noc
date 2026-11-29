@@ -440,7 +440,7 @@ capsule            = false
 
 start  = ["launcher", "wallpaper", "workspaces"]
 center = ["clock"]
-end    = ["media", "tray", "notifications", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+end    = ["media", "tray", "notifications", "network", "airpods", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
 
 # Commands for the bar margin outside widget sections (dead zone):
 # [bar.main.dead_zone.actions]
@@ -659,6 +659,9 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 
 
 # ── Bar labels: icons only, battery keeps its % ──────────────────────────────
+[widget.airpods]
+type = "harveywuk/airpods:airpods"
+
 [widget.network]
 show_label = false
 

@@ -44,7 +44,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_weather = true
 
 [plugins]
-enabled = [ "kenn/keybind-cheatsheet" ]
+enabled = [ "kenn/keybind-cheatsheet", "harveywuk/airpods" ]
 
     [[plugins.source]]
     kind = "path"
