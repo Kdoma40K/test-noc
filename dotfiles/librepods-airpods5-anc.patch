@@ -1,15 +1,65 @@
 diff --git a/enums.h b/enums.h
-index e7eac78..a19571e 100644
+index e7eac78..16b0ee4 100644
 --- a/enums.h
 +++ b/enums.h
-@@ -72,7 +72,9 @@ namespace AirpodsTrayApp
+@@ -36,7 +36,8 @@ namespace AirpodsTrayApp
+             AirPods4ANC,
+             AirPodsPro3,
+             // Appended, never inserted: this int is persisted and published as model_int.
+-            AirPodsMax2
++            AirPodsMax2,
++            AirPods5ANC
+         };
+         Q_ENUM_NS(AirPodsModel)
+ 
+@@ -72,7 +73,9 @@ namespace AirpodsTrayApp
                  // A3064 verified on a real device 2026-05-21; A3063 and A3065 are its published siblings.
                  {"A3063", AirPodsModel::AirPodsPro3},
                  {"A3064", AirPodsModel::AirPodsPro3},
 -                {"A3065", AirPodsModel::AirPodsPro3}};
 +                {"A3065", AirPodsModel::AirPodsPro3},
-+                // Local addition 2026-11-29: newer non-Pro ANC AirPods; verified ANC/Transparency/Adaptive/Off and CA packets on a real device.
-+                {"A3439", AirPodsModel::AirPods4ANC}};
++                // Local addition 2026-11-29: AirPods 5 with ANC, same feature set as AirPods 4 ANC; verified ANC/Transparency/Adaptive/Off and CA packets on a real device.
++                {"A3439", AirPodsModel::AirPods5ANC}};
  
              return modelNumberMap.value(modelNumber, AirPodsModel::Unknown);
          }
+@@ -87,6 +90,7 @@ namespace AirpodsTrayApp
+                     return {"pod3.png", "pod3_case.png"};
+                 case AirPodsModel::AirPods4:
+                 case AirPodsModel::AirPods4ANC:
++                case AirPodsModel::AirPods5ANC:
+                     return {"pod3.png", "pod4_case.png"};
+                 case AirPodsModel::AirPodsPro:
+                 case AirPodsModel::AirPodsPro2Lightning:
+@@ -123,6 +127,7 @@ namespace AirpodsTrayApp
+                 case AirPodsModel::AirPods4:               return QStringLiteral("AirPods 4");
+                 // Deliberately the same name as the plain AirPods 4: the panel says the family, and the capability keys say what it can do.
+                 case AirPodsModel::AirPods4ANC:            return QStringLiteral("AirPods 4");
++                case AirPodsModel::AirPods5ANC:            return QStringLiteral("AirPods 5");
+                 case AirPodsModel::AirPodsPro:             return QStringLiteral("AirPods Pro");
+                 case AirPodsModel::AirPodsPro2Lightning:   return QStringLiteral("AirPods Pro 2");
+                 case AirPodsModel::AirPodsPro2USBC:        return QStringLiteral("AirPods Pro 2 (USB-C)");
+@@ -157,6 +162,7 @@ namespace AirpodsTrayApp
+         inline bool supportsNoiseControl(AirPodsModel model) {
+             switch (model) {
+                 case AirPodsModel::AirPods4ANC:
++                case AirPodsModel::AirPods5ANC:
+                 case AirPodsModel::AirPodsPro:
+                 case AirPodsModel::AirPodsPro2Lightning:
+                 case AirPodsModel::AirPodsPro2USBC:
+@@ -176,6 +182,7 @@ namespace AirpodsTrayApp
+         inline bool hasH2ListeningFeatures(AirPodsModel model) {
+             switch (model) {
+                 case AirPodsModel::AirPods4ANC:
++                case AirPodsModel::AirPods5ANC:
+                 case AirPodsModel::AirPodsPro2Lightning:
+                 case AirPodsModel::AirPodsPro2USBC:
+                 case AirPodsModel::AirPodsPro3:
+@@ -199,6 +206,7 @@ namespace AirpodsTrayApp
+         inline bool supportsOneBudANC(AirPodsModel model) {
+             switch (model) {
+                 case AirPodsModel::AirPods4ANC:
++                case AirPodsModel::AirPods5ANC:
+                 case AirPodsModel::AirPodsPro:
+                 case AirPodsModel::AirPodsPro2Lightning:
+                 case AirPodsModel::AirPodsPro2USBC:
