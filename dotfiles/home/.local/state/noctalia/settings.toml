@@ -43,6 +43,9 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[plugin_settings."harveywuk/airpods"]
+ctl_path = "/home/kdoma/.local/bin/librepods-ctl"
+
 [plugins]
 enabled = [ "kenn/keybind-cheatsheet", "harveywuk/airpods" ]
 
