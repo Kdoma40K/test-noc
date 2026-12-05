@@ -51,7 +51,7 @@ enabled = [ "kenn/keybind-cheatsheet", "harveywuk/airpods" ]
 
     [[plugins.source]]
     kind = "path"
-    location = "~/test-noc/plugins"
+    location = "~/Projects/git_projects/test-noc/plugins"
     name = "kunu-dev"
 
     [[plugins.source]]

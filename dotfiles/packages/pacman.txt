@@ -2,6 +2,7 @@
 base
 base-devel
 bitwarden
+blender
 bluez
 bluez-utils
 brightnessctl
@@ -27,6 +28,7 @@ htop
 hypridle
 hyprland
 hyprpolkitagent
+inotify-tools
 intel-media-driver
 intel-ucode
 kitty
@@ -72,6 +74,7 @@ sudo
 terminus-font
 ttf-jetbrains-mono-nerd
 ufw
+uv
 uwsm
 vim
 vpl-gpu-rt
