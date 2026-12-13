@@ -107,6 +107,21 @@ hl.window_rule({
     opacity = "0.90 0.82",   -- focused, unfocused
 })
 
+-- AirPods lid-open popup (plugins/airpods-handoff): floating card, top-center.
+hl.window_rule({
+    name = "airpods-handoff-popup",
+    match = { title = "^AirPods Handoff$" },
+    float = true,
+    pin = true,
+    no_focus = false,
+    size = "220 75",
+    move = "(monitor_w-window_w)/2 56",
+    border_size = 0,
+    no_shadow = true,
+    rounding = 15,
+    xray = 0,   -- blur the windows behind it too, not just the wallpaper
+})
+
 -- Ignore maximize requests from apps; fix XWayland drag glitches.
 hl.window_rule({ name = "suppress-maximize-events", match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({
@@ -123,6 +138,9 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd(n .. "panel-open launcher"), { description 
 hl.bind("SUPER + Space", hl.dsp.exec_cmd(n .. "panel-toggle launcher"), { description = "Launcher" })
 hl.bind("SUPER + N", hl.dsp.exec_cmd(n .. "panel-open control-center"), { description = "Control center" })
 hl.bind("SUPER + P", hl.dsp.exec_cmd(n .. "panel-open session"), { description = "Session menu" })
+-- SUPER + SHIFT + A : swap AirPods. Connected here -> release to iPhone; otherwise pull them to the laptop.
+hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("python3 $HOME/Projects/git_projects/test-noc/plugins/airpods-handoff/airpods-handoff.py swap"),
+    { description = "AirPods: swap laptop/iPhone" })
 hl.bind("SUPER + L", hl.dsp.exec_cmd(n .. "session lock"), { description = "Lock" })
 hl.bind("SUPER + comma", hl.dsp.exec_cmd(n .. "settings-toggle"), { description = "Noctalia settings" })
 -- SUPER + / : searchable keybind panel (noctalia plugin kenn/keybind-cheatsheet, if installed).
