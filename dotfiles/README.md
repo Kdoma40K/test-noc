@@ -24,6 +24,7 @@ Paths under `home/` mirror `~`, `etc/` mirrors `/etc`. To restore a file, copy i
 | `home/.config/mimeapps.list` | Default apps |
 | `home/.config/gh/config.yml` | GitHub CLI settings (no tokens) |
 | `home/.config/zen/profile/` | Zen browser glass: `user.js`, `chrome/userChrome.css`, `userContent.css` |
+| `home/.local/bin/brightness-step` | Brightness keys: 5% steps, 1% steps below 5%, floor 1% |
 | `home/.local/share/applications/yazi.desktop` | Yazi launcher entry (file manager) |
 | `etc/greetd/config.toml` | Login screen: greetd running noctalia-greeter |
 | `packages/pacman.txt`, `packages/aur.txt` | Explicitly installed packages |

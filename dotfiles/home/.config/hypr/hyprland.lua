@@ -191,9 +191,9 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(n .. "volume-down"),
     { locked = true, repeating = true, description = "Volume down" })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(n .. "volume-mute"), { locked = true, description = "Mute" })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, description = "Mic mute" })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(n .. "brightness-up"),
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/brightness-step up"),
     { locked = true, repeating = true, description = "Brightness up" })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(n .. "brightness-down"),
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/brightness-step down"),
     { locked = true, repeating = true, description = "Brightness down" })
 -- Requires playerctl (sudo pacman -S playerctl)
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play / pause" })

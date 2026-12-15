@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# brightness-step up|down
+# 5% steps above 5%, 1% steps below it, never lower than 1% (0% is a black screen).
+# Sets through Noctalia so its on-screen popup shows.
+IFS=, read -r _ _ _ pct _ < <(brightnessctl -m -c backlight 2>/dev/null)
+pct=${pct%\%}
+[[ $pct =~ ^[0-9]+$ ]] || exit 1
+case $1 in
+  up)   if ((pct < 5)); then new=$((pct + 1)); else new=$((pct + 5)); fi ;;
+  down) if ((pct <= 5)); then new=$((pct - 1)); else new=$((pct - 5 < 5 ? 5 : pct - 5)); fi ;;
+  *)    echo "usage: brightness-step up|down" >&2; exit 2 ;;
+esac
+new=$((new < 1 ? 1 : new > 100 ? 100 : new))
+exec noctalia msg brightness-set "$new%"

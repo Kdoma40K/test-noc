@@ -659,6 +659,10 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 
 
 # ── Bar labels: icons only, battery keeps its % ──────────────────────────────
+[widget.tray]
+colorize_icons = true    # tint tray icons to match the other bar icons
+icon_type = "symbolic"   # use an app's symbolic icon where it has one (Bitwarden: ~/.local/share/icons)
+
 [widget.airpods]
 type = "harveywuk/airpods:airpods"
 
