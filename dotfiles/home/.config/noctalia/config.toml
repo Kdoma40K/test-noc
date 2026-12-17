@@ -181,6 +181,11 @@ builtin_ids                = ["foot", "qt"] # frosted telemetry: themes foot fro
 enable_community_templates = true
 community_ids              = []     # fetched from api.noctalia.dev/templates, cached locally
 
+# opencode glass: wallpaper colours with see-through message/panel backgrounds
+[theme.templates.user.opencode_glass]
+input_path  = "templates/opencode-glass.json"
+output_path = "~/.config/opencode/themes/noctalia-glass.json"
+
 # User-defined templates are declared directly in config.
 # [theme.templates.user.my_app]
 # input_path  = "templates/my-app.css"

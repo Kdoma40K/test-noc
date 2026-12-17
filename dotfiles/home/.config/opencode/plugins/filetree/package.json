@@ -1,0 +1,10 @@
+{
+  "name": "opencode-filetree",
+  "version": "0.1.0",
+  "private": true,
+  "description": "File tree sidebar for opencode: git status, live updates, and the agent's reads and edits lit up. Ported from the Claude Code filetree mod.",
+  "type": "module",
+  "exports": {
+    "./tui": "./tui.tsx"
+  }
+}
